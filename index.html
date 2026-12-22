@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Saksham Shrestha's software engineering portfolio.">
+  <title>Saksham Shrestha | Software Engineering Portfolio</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101218;
+      --surface: #1a1d28;
+      --text: #f4f2ff;
+      --muted: #c0c0d1;
+      --accent: #c8b7ff;
+      --border: #3c3d51;
+      font-family: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.25em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    p { color: var(--muted); }
+    h1, h2, h3 { line-height: 1.12; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header a { text-decoration: none; }
+    .name { color: var(--text); font-weight: 750; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-block: clamp(3rem, 8vw, 6rem);
+    }
+
+    /* The glow moves behind the text and portrait. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 5% 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 28% 40%, #7952de77, transparent 55%),
+        radial-gradient(ellipse at 76% 65%, #24baa95c, transparent 50%);
+      filter: blur(32px);
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(-6%) scale(0.94); }
+      to { transform: translateX(6%) scale(1.08); }
+    }
+
+    .label {
+      color: var(--accent);
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 9vw, 7rem);
+      letter-spacing: -0.065em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    h3 { margin: 0.5rem 0; font-size: 1.5rem; }
+    .intro { max-width: 41ch; font-size: 1.12rem; }
+
+    .portrait {
+      display: block;
+      justify-self: center;
+      width: min(100%, 340px);
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 35%;
+      border: 1px solid var(--border);
+      border-radius: 1.35rem;
+      box-shadow: 0 1.5rem 4rem #0006;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .button {
+      display: inline-block;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover { border-color: var(--accent); }
+
+    .primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--background);
+    }
+
+    .section {
+      padding-block: clamp(2rem, 5vw, 3.75rem);
+      border-top: 1px solid var(--border);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      padding: 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .project .label { margin: 0; }
+    .project a { margin-top: auto; font-weight: 700; }
+
+    .site-footer { text-align: center; }
+    .site-footer p { margin: 0.3rem 0; }
+    .thanks { color: var(--text); font-size: 1.5rem; font-weight: 750; }
+
+    @media (max-width: 800px) {
+      .project-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .hero { grid-template-columns: 1fr; }
+      .portrait { justify-self: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap site-header">
+    <a class="name" href="#home">Saksham Shrestha</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/Saksham99999">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div>
+        <p class="label">Computer Science · University of North Texas</p>
+        <h1 id="intro-heading">Saksham<br>Shrestha<span>.</span></h1>
+        <p class="intro">
+          I’m a computer science student at UNT seeking a software engineering
+          internship. My projects span databases, web applications, and AI.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my projects</a>
+          <a class="button" href="resume.pdf">View resume</a>
+        </div>
+      </div>
+
+      <figure style="margin: 0; text-align: center;">
+  <img
+    class="portrait"
+    src="/Users/sakshamshrestha/Pictures/Photos Library.photoslibrary/resources/derivatives/E/E2963A31-EFB3-493E-94B7-ED878C33E85A_1_105_c.jpeg"
+    alt="Saksham Shrestha in Louisiana"
+    style="margin-inline: auto;"
+  >
+  <figcaption style="margin-top: 0.65rem; color: var(--muted);">
+    “Couldn’t find a professional headshot, so here’s me in Louisiana pretending this was planned.”
+  </figcaption>
+</figure>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected projects</h2>
+
+      <div class="project-grid">
+        <article class="project">
+          <p class="label">Database Systems · CSCE 4350</p>
+          <h3>Simple Key-Value Store</h3>
+          <p>
+            I built a C++17 command-line database with linked-list storage,
+            an append-only disk log, key expiration, and transaction rollback.
+            I added automated tests and set up GitHub Actions to build, test,
+            and lint the code.
+          </p>
+          <a href="https://github.com/shresthasaksha-coder/simple-key-value-store/blob/main/kvstore.cpp">
+            View the C++ source
+          </a>
+        </article>
+
+        <article class="project">
+          <p class="label">Software Engineering · CSCE 3444</p>
+          <h3>Campus Survival</h3>
+          <p>
+            I contributed to navigation and the resource directory for a React
+            and TypeScript team project. Students can use keyword search and
+            category filters to find resources around UNT and Denton.
+          </p>
+          <a href="https://github.com/Saksham99999/Campus-Survival">
+            View the GitHub repository
+          </a>
+        </article>
+
+        <article class="project">
+          <p class="label">Introduction to AI · CSCE 4201</p>
+          <h3>Parallel Parking with Value Iteration</h3>
+          <p>
+            I modeled parallel parking as a Markov decision process and evaluated
+            policies with and without an obstacle across 21 reward settings.
+            In both scenarios, paths reached the goal from all seven starting
+            positions when each intended move was executed.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in touch</h2>
+      <a class="button primary" href="mailto:sakshamshrestha2@my.unt.edu">
+        Email me
+      </a>
+    </section>
+  </main>
+
+  <footer class="wrap section site-footer">
+    <p class="label">I’m still updating my portfolio.</p>
+    <p class="thanks">Thanks for visiting!</p>
+  </footer>
+</body>
+</html>
